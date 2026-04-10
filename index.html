@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Ambires Shoppers | Premium Electronics</title>
+    <!-- Font Awesome 6 (free icons) -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Google Fonts: modern typography -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #0f172a;
+            scroll-behavior: smooth;
+        }
+
+        /* custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #e2e8f0;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #3b82f6;
+            border-radius: 10px;
+        }
+
+        /* header & nav */
+        .header {
+            background: rgba(255,255,255,0.96);
+            backdrop-filter: blur(8px);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+        .logo h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #1e293b, #3b82f6);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+        .logo p {
+            font-size: 0.75rem;
+            color: #475569;
+            letter-spacing: 1px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            font-weight: 600;
+            color: #1e293b;
+            transition: 0.2s;
+        }
+        .nav-links a:hover, .nav-links a.active {
+            color: #3b82f6;
+        }
+        .cart-icon {
+            position: relative;
+            cursor: pointer;
+            font-size: 1.6rem;
+            color: #0f172a;
+        }
+        .cart-count {
+            position: absolute;
+            top: -8px;
+            right: -12px;
+            background: #ef4444;
+            color: white;
+            font-size: 0.7rem;
+            font-weight: bold;
+            padding: 2px 6px;
+            border-radius: 30px;
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 0 0 2rem 2rem;
+            margin-bottom: 2rem;
+        }
+        .hero-content h2 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease;
+        }
+        .hero-tagline {
+            font-size: 1.4rem;
+            font-weight: 500;
+            opacity: 0.9;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease 0.1s both;
+        }
+        .hero-desc {
+            font-size: 1.1rem;
+            max-width: 650px;
+            margin: 0 auto;
+            opacity: 0.8;
+            animation: fadeInUp 0.8s ease 0.2s both;
+        }
+        .hero-cta {
+            margin-top: 2rem;
+            display: inline-block;
+            background: #3b82f6;
+            padding: 0.8rem 2rem;
+            border-radius: 40px;
+            font-weight: 600;
+            text-decoration: none;
+            color: white;
+            transition: 0.2s;
+            animation: fadeInUp 0.8s ease 0.3s both;
+        }
+        .hero-cta:hover {
+            background: #2563eb;
+            transform: scale(1.02);
+        }
+
+        /* products grid */
+        .section-title {
+            max-width: 1400px;
+            margin: 2rem auto 0.5rem;
+            padding: 0 2rem;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+        .products-grid {
+            max-width: 1400px;
+            margin: 1rem auto 3rem;
+            padding: 0 2rem;
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .product-card {
+            background: white;
+            border-radius: 1.5rem;
+            overflow: hidden;
+            box-shadow: 0 10px 25px -5px rgba(0,0,0,0.05), 0 8px 10px -6px rgba(0,0,0,0.02);
+            transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+            cursor: pointer;
+            animation: floatIn 0.5s ease backwards;
+            transform: translateY(0);
+        }
+        .product-card:hover {
+            transform: translateY(-12px) scale(1.02);
+            box-shadow: 0 25px 35px -12px rgba(0,0,0,0.2);
+        }
+        .product-img {
+            height: 220px;
+            background: #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: 0.2s;
+        }
+        .product-info {
+            padding: 1.5rem;
+        }
+        .product-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+        }
+        .product-price {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: #3b82f6;
+            margin: 0.5rem 0;
+        }
+        .add-to-cart {
+            background: #0f172a;
+            color: white;
+            border: none;
+            width: 100%;
+            padding: 0.7rem;
+            border-radius: 2rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            cursor: pointer;
+            transition: 0.2s;
+            margin-top: 0.5rem;
+        }
+        .add-to-cart:hover {
+            background: #3b82f6;
+        }
+        /* cart sidebar */
+        .cart-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1100;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.25s;
+        }
+        .cart-sidebar {
+            position: fixed;
+            right: 0;
+            top: 0;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background: white;
+            z-index: 1200;
+            box-shadow: -5px 0 20px rgba(0,0,0,0.1);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            transform: translateX(100%);
+            transition: 0.3s ease-out;
+        }
+        .cart-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .cart-sidebar.active {
+            transform: translateX(0);
+        }
+        .cart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 1px solid #e2e8f0;
+            padding-bottom: 1rem;
+            font-size: 1.4rem;
+            font-weight: 700;
+        }
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            margin: 1rem 0;
+        }
+        .cart-item {
+            display: flex;
+            gap: 1rem;
+            padding: 0.8rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            align-items: center;
+        }
+        .cart-item-info {
+            flex: 1;
+        }
+        .cart-item-title {
+            font-weight: 600;
+        }
+        .cart-item-price {
+            color: #3b82f6;
+        }
+        .cart-qty {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .cart-qty button {
+            background: #e2e8f0;
+            border: none;
+            width: 26px;
+            height: 26px;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        .cart-total {
+            border-top: 2px dashed #cbd5e1;
+            padding-top: 1rem;
+            font-weight: 800;
+            font-size: 1.3rem;
+        }
+        .checkout-btn {
+            background: #3b82f6;
+            color: white;
+            border: none;
+            padding: 1rem;
+            border-radius: 40px;
+            font-weight: bold;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+        .close-cart {
+            background: none;
+            border: none;
+            font-size: 1.6rem;
+            cursor: pointer;
+        }
+
+        /* contact page section */
+        .contact-section {
+            max-width: 1400px;
+            margin: 4rem auto;
+            padding: 2rem;
+            background: white;
+            border-radius: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+        .contact-flex {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            justify-content: space-between;
+        }
+        .contact-info {
+            flex: 1;
+        }
+        .contact-info h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+        .contact-detail {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin: 1.2rem 0;
+            font-size: 1.1rem;
+        }
+        .contact-detail i {
+            width: 35px;
+            color: #3b82f6;
+            font-size: 1.5rem;
+        }
+        .map-placeholder {
+            flex: 1;
+            background: #eef2ff;
+            border-radius: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background: #0f172a;
+            color: #94a3b8;
+            margin-top: 2rem;
+        }
+
+        /* animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes floatIn {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* responsive */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-direction: column;
+                align-items: center;
+            }
+            .hero-content h2 {
+                font-size: 2rem;
+            }
+            .hero-tagline {
+                font-size: 1rem;
+            }
+            .products-grid {
+                padding: 0 1rem;
+                gap: 1rem;
+            }
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #0f172a;
+            color: white;
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            z-index: 1300;
+            font-size: 0.9rem;
+            pointer-events: none;
+            opacity: 0;
+            transition: 0.2s;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="nav-container">
+        <div class="logo">
+            <h1>AMBIRES SHOPPERS</h1>
+            <p>⚡ future tech, now in your hands</p>
+        </div>
+        <div class="nav-links">
+            <a href="#" class="active" data-section="home">Home</a>
+            <a href="#" data-section="products">Devices</a>
+            <a href="#" data-section="contact">Contact</a>
+            <div class="cart-icon" id="cartIcon">
+                <i class="fas fa-shopping-bag"></i>
+                <span class="cart-count" id="cartCount">0</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- hero section (home) -->
+<section id="homeSection" class="hero">
+    <div class="hero-content">
+        <h2>Next-Gen Electronics</h2>
+        <div class="hero-tagline">✨ Upgrade your digital life — power, style & speed, delivered ✨</div>
+        <p class="hero-desc">Shop the latest smartphones, high-performance laptops, and accessories. Unbeatable deals + 1-year warranty.</p>
+        <a href="#" class="hero-cta" data-section="products">Shop Now →</a>
+    </div>
+</section>
+
+<!-- products section -->
+<div class="section-title" id="productsTitle">📱🔥 Trending Devices</div>
+<div class="products-grid" id="productsGrid"></div>
+
+<!-- contact section -->
+<section id="contactSection" class="contact-section" style="display: none;">
+    <div class="contact-flex">
+        <div class="contact-info">
+            <h3>📞 Connect with us</h3>
+            <p style="margin-bottom: 1.5rem;">We’re here to help 24/7 — reach out for orders, inquiries or support.</p>
+            <div class="contact-detail"><i class="fas fa-phone-alt"></i> <span>📱 +256 777 631 638</span></div>
+            <div class="contact-detail"><i class="fas fa-envelope"></i> <span>✉️ ambroseegwang5@gmail.com</span></div>
+            <div class="contact-detail"><i class="fab fa-whatsapp"></i> <span>WhatsApp Business: +256 777 631 638</span></div>
+            <div class="contact-detail"><i class="fas fa-map-marker-alt"></i> <span>Kampala, Uganda | Free delivery nationwide</span></div>
+        </div>
+        <div class="map-placeholder">
+            <i class="fas fa-store" style="font-size: 3rem; color: #3b82f6;"></i>
+            <h3>Visit Our Showroom</h3>
+            <p>Ambires Shoppers Hub, Downtown<br>Mon-Sat: 9am - 7pm</p>
+        </div>
+    </div>
+</section>
+
+<footer>
+    <p>© 2025 AMBIRES SHOPPERS — Innovation meets affordability. All rights reserved.</p>
+</footer>
+
+<div id="toastMsg" class="toast-msg">✨ Item added to cart</div>
+
+<!-- cart overlay + sidebar -->
+<div id="cartOverlay" class="cart-overlay"></div>
+<div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+        <span>🛒 Your Cart</span>
+        <button class="close-cart" id="closeCartBtn">&times;</button>
+    </div>
+    <div id="cartItemsList" class="cart-items">Your cart is empty</div>
+    <div class="cart-total" id="cartTotalPrice">Total: UGX 0</div>
+    <button id="checkoutBtn" class="checkout-btn">Proceed to Order →</button>
+</div>
+
+<script>
+    // ---------- ELECTRONICS PRODUCTS (phones & computers) ----------
+    const products = [
+        { id: 1, name: "iPhone 15 Pro Max", category: "phone", price: 2850000, imageIcon: "📱", tag: "A17 Bionic" },
+        { id: 2, name: "Samsung Galaxy S24 Ultra", category: "phone", price: 2599000, imageIcon: "📲", tag: "200MP Camera" },
+        { id: 3, name: "Google Pixel 8 Pro", category: "phone", price: 1899000, imageIcon: "📱", tag: "AI features" },
+        { id: 4, name: "Xiaomi 13T Pro", category: "phone", price: 1199000, imageIcon: "📱", tag: "Leica lens" },
+        { id: 5, name: "MacBook Pro M3", category: "computer", price: 4899000, imageIcon: "💻", tag: "18GB RAM" },
+        { id: 6, name: "Dell XPS 15", category: "computer", price: 3299000, imageIcon: "🖥️", tag: "OLED 3.5K" },
+        { id: 7, name: "HP Spectre x360", category: "computer", price: 2799000, imageIcon: "💻", tag: "2-in-1" },
+        { id: 8, name: "Lenovo Legion Pro", category: "computer", price: 3599000, imageIcon: "🎮", tag: "RTX 4060" },
+        { id: 9, name: "Nothing Phone (2)", category: "phone", price: 999000, imageIcon: "✨", tag: "Glyph Interface" },
+        { id: 10, name: "ASUS ROG Zephyrus", category: "computer", price: 4250000, imageIcon: "⚡", tag: "Gaming beast" }
+    ];
+
+    let cart = [];
+
+    // DOM elements
+    const productsGrid = document.getElementById('productsGrid');
+    const cartCountSpan = document.getElementById('cartCount');
+    const cartSidebar = document.getElementById('cartSidebar');
+    const cartOverlay = document.getElementById('cartOverlay');
+    const cartItemsContainer = document.getElementById('cartItemsList');
+    const cartTotalSpan = document.getElementById('cartTotalPrice');
+    const toastMsg = document.getElementById('toastMsg');
+    const homeSection = document.getElementById('homeSection');
+    const contactSection = document.getElementById('contactSection');
+    const productsTitle = document.getElementById('productsTitle');
+
+    let toastTimeout;
+
+    function showToast(message) {
+        toastMsg.innerText = message;
+        toastMsg.style.opacity = '1';
+        if (toastTimeout) clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+            toastMsg.style.opacity = '0';
+        }, 2000);
+    }
+
+    // update cart UI & local storage
+    function updateCartUI() {
+        const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+        cartCountSpan.innerText = totalItems;
+        localStorage.setItem('ambires_cart', JSON.stringify(cart));
+        
+        if (!cartItemsContainer) return;
+        if (cart.length === 0) {
+            cartItemsContainer.innerHTML = '<div style="text-align:center; padding:2rem;">🛍️ Your cart is empty</div>';
+            cartTotalSpan.innerText = `Total: UGX 0`;
+            return;
+        }
+        let html = '';
+        let total = 0;
+        cart.forEach((item, idx) => {
+            const itemTotal = item.price * item.quantity;
+            total += itemTotal;
+            html += `
+                <div class="cart-item">
+                    <div style="font-size:2rem;">${item.icon}</div>
+                    <div class="cart-item-info">
+                        <div class="cart-item-title">${item.name}</div>
+                        <div class="cart-item-price">UGX ${item.price.toLocaleString()}</div>
+                    </div>
+                    <div class="cart-qty">
+                        <button data-id="${item.id}" data-dir="dec">-</button>
+                        <span>${item.quantity}</span>
+                        <button data-id="${item.id}" data-dir="inc">+</button>
+                    </div>
+                </div>
+            `;
+        });
+        cartItemsContainer.innerHTML = html;
+        cartTotalSpan.innerText = `Total: UGX ${total.toLocaleString()}`;
+        
+        // attach cart qty events
+        document.querySelectorAll('.cart-qty button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const id = parseInt(btn.getAttribute('data-id'));
+                const dir = btn.getAttribute('data-dir');
+                const product = products.find(p => p.id === id);
+                if (dir === 'inc') {
+                    addToCart(product, false);
+                } else if (dir === 'dec') {
+                    const existing = cart.find(i => i.id === id);
+                    if (existing && existing.quantity > 1) {
+                        existing.quantity--;
+                        updateCartUI();
+                    } else if (existing && existing.quantity === 1) {
+                        cart = cart.filter(i => i.id !== id);
+                        updateCartUI();
+                    }
+                    updateCartUI();
+                }
+                updateCartUI();
+            });
+        });
+    }
+
+    function addToCart(product, show = true) {
+        const existing = cart.find(item => item.id === product.id);
+        if (existing) {
+            existing.quantity++;
+        } else {
+            cart.push({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                icon: product.imageIcon,
+                quantity: 1
+            });
+        }
+        updateCartUI();
+        if (show) showToast(`✓ ${product.name} added`);
+    }
+
+    // render products with animations
+    function renderProducts() {
+        productsGrid.innerHTML = '';
+        products.forEach((product, index) => {
+            const card = document.createElement('div');
+            card.className = 'product-card';
+            card.style.animationDelay = `${index * 0.05}s`;
+            card.innerHTML = `
+                <div class="product-img">
+                    <i class="fas ${product.category === 'phone' ? 'fa-mobile-alt' : 'fa-laptop'}"></i>
+                    <span style="margin-left: 10px; font-size: 2rem;">${product.imageIcon}</span>
+                </div>
+                <div class="product-info">
+                    <div class="product-title">${product.name} <span style="font-size:0.7rem; background:#eef2ff; padding:2px 8px; border-radius:20px;">${product.tag}</span></div>
+                    <div class="product-price">UGX ${product.price.toLocaleString()}</div>
+                    <button class="add-to-cart" data-id="${product.id}"><i class="fas fa-cart-plus"></i> Add to Cart</button>
+                </div>
+            `;
+            productsGrid.appendChild(card);
+        });
+        // attach events
+        document.querySelectorAll('.add-to-cart').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                const id = parseInt(btn.getAttribute('data-id'));
+                const product = products.find(p => p.id === id);
+                addToCart(product);
+            });
+        });
+    }
+
+    // load cart from localStorage
+    function loadCart() {
+        const saved = localStorage.getItem('ambires_cart');
+        if (saved) {
+            try {
+                cart = JSON.parse(saved);
+                updateCartUI();
+            } catch(e) { cart = []; }
+        } else {
+            cart = [];
+            updateCartUI();
+        }
+    }
+
+    // navigation and section toggling
+    function showHome() {
+        homeSection.style.display = 'block';
+        productsTitle.style.display = 'block';
+        productsGrid.style.display = 'grid';
+        contactSection.style.display = 'none';
+        // scroll to top
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    function showProducts() {
+        homeSection.style.display = 'none';
+        productsTitle.style.display = 'block';
+        productsGrid.style.display = 'grid';
+        contactSection.style.display = 'none';
+        document.getElementById('productsTitle').scrollIntoView({ behavior: 'smooth' });
+    }
+    function showContact() {
+        homeSection.style.display = 'none';
+        productsTitle.style.display = 'none';
+        productsGrid.style.display = 'none';
+        contactSection.style.display = 'block';
+        contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // open cart
+    function openCart() {
+        cartOverlay.classList.add('active');
+        cartSidebar.classList.add('active');
+    }
+    function closeCart() {
+        cartOverlay.classList.remove('active');
+        cartSidebar.classList.remove('active');
+    }
+
+    // checkout alert with order summary
+    function checkout() {
+        if (cart.length === 0) {
+            alert("Your cart is empty. Add some amazing electronics first!");
+            return;
+        }
+        const total = cart.reduce((sum, i) => sum + (i.price * i.quantity), 0);
+        const itemsList = cart.map(i => `${i.name} x${i.quantity}`).join('\n');
+        const message = `🛒 ORDER SUMMARY:\n${itemsList}\n\nTOTAL: UGX ${total.toLocaleString()}\n\nContact us to complete order:\n📞 +256 777 631 638\n✉️ ambroseegwang5@gmail.com\n\nWe will confirm delivery within 1 hour.`;
+        alert(message);
+        // optional: you can also redirect to WhatsApp via link
+        const whatsappLink = `https://wa.me/256777631638?text=Hello%20Ambires%20Shoppers%2C%20I%20want%20to%20order%20these%20items%3A%20${encodeURIComponent(cart.map(i=>`${i.name} x${i.quantity}`).join(', '))}%20Total%3A%20UGX${total.toLocaleString()}`;
+        if(confirm("Proceed to WhatsApp to finish order?")) {
+            window.open(whatsappLink, '_blank');
+        }
+    }
+
+    // event listeners for navigation
+    document.querySelectorAll('.nav-links a, .hero-cta').forEach(link => {
+        link.addEventListener('click', (e) => {
+            e.preventDefault();
+            const section = link.getAttribute('data-section');
+            if (section === 'home') showHome();
+            else if (section === 'products') showProducts();
+            else if (section === 'contact') showContact();
+            // update active class
+            document.querySelectorAll('.nav-links a').forEach(l => l.classList.remove('active'));
+            if (link.classList.contains('nav-links') || link.parentElement.classList.contains('nav-links')) 
+                link.classList.add('active');
+            else if (link.getAttribute('data-section') === 'products') {
+                document.querySelector('.nav-links a[data-section="products"]')?.classList.add('active');
+            }
+        });
+    });
+    document.getElementById('cartIcon')?.addEventListener('click', openCart);
+    document.getElementById('closeCartBtn')?.addEventListener('click', closeCart);
+    cartOverlay?.addEventListener('click', closeCart);
+    document.getElementById('checkoutBtn')?.addEventListener('click', checkout);
+
+    // initial render
+    renderProducts();
+    loadCart();
+    showHome();  // default home visible
+    // small extra: ensure hero cta goes to products
+    document.querySelectorAll('.hero-cta').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            e.preventDefault();
+            showProducts();
+        });
+    });
+    // ensure phone number clickable
+    const phoneLinks = document.querySelectorAll('.contact-detail i.fa-phone-alt, .contact-detail span');
+    // just UX enhancement
+</script>
+</body>
+</html>
